@@ -181,7 +181,7 @@ main{max-width:1680px;padding:0 max(3vw,14px) 80px}
 @media(max-width:700px){.hero img.heroimg{max-width:none;margin:0}.pic{max-width:none}}
 #guess{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px 12px;border:2px solid #A6E5BD;border-radius:12px;background:#fff;margin-top:6px}
 @media(min-width:901px){.row aside{max-height:50vh;overflow-y:auto;overscroll-behavior:contain;align-self:start;padding:2px 6px 2px 2px;scrollbar-width:thin}}
-.whole{margin:36px 0 10px;display:grid;gap:12px}.whole details{border:2px solid #A6E5BD;border-radius:14px;background:#fff;padding:0 18px}.whole summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:17px;color:#233D39;list-style-position:inside}.whole summary small{display:inline-block;margin-left:10px;font-weight:400;font-size:13px;opacity:.75}.whole .wb{padding:0 0 16px;font-size:18px;line-height:2}.whole .wb p{margin:0 0 .8em}.whole .wb[lang=ja] p{text-indent:1em}.whole .wb[lang=en]{font-family:Fredoka,system-ui,sans-serif;line-height:1.7}
+.whole{margin:4px 0 22px;display:grid;gap:12px}.whole details{border:2px solid #A6E5BD;border-radius:14px;background:#fff;padding:0 18px}.whole summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:17px;color:#233D39;list-style-position:inside}.whole summary small{display:inline-block;margin-left:10px;font-weight:400;font-size:13px;opacity:.75}.whole .wb{padding:0 0 16px;font-size:18px;line-height:2}.whole .wb p{margin:0 0 .8em}.whole .wb[lang=ja] p{text-indent:1em}.whole .wb[lang=en]{font-family:Fredoka,system-ui,sans-serif;line-height:1.7}
 </style>
 <style>
 body.tate .text.orig,body.tate .text.easy{writing-mode:vertical-rl;height:min(78vh,700px);overflow-x:auto;overflow-y:hidden;padding:6px 2px 12px;scrollbar-width:thin}
@@ -320,7 +320,7 @@ $('#say').onclick=()=>{
 document.querySelectorAll('.part').forEach(sec=>{if(!sec.querySelector('.c[data-c]')||sec.querySelector('details.only'))return;
   const box=document.createElement('div');box.className='whole';
   box.innerHTML='<details class="wj"><summary>日本語だけで読む<small>Japanese text only</small></summary><div class="wb" lang="ja"></div></details><details class="we"><summary>英語訳だけで読む<small>English translation only</small></summary><div class="wb" lang="en"></div></details>';
-  sec.appendChild(box);
+  const ph=sec.querySelector('header.ph');if(ph)ph.after(box);else sec.prepend(box);
   const fill=(d,en)=>{const out=d.querySelector('.wb');const ver=sec.querySelector(document.body.classList.contains('ez')?'.text.easy':'.text.orig')||sec;
     const blocks=[...ver.querySelectorAll('p.nar,p.talk,.plate,.restsign')].filter(b=>b.querySelector('.c'));
     const tn=en&&document.getElementById('ennote');
