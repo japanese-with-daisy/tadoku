@@ -26,7 +26,7 @@ body.f1{font-size:17px}body.f3{font-size:22px}
 .tabs a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.3;padding:8px 12px;border-radius:10px;min-height:44px;display:flex;flex-direction:column;justify-content:center}
 .tabs a span{font-size:13px;color:var(--sub)}
 .tabs a.on{background:var(--pine);color:#fff}.tabs a.on span{color:var(--gold)}
-.ctl{display:flex;gap:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px}
 button{font:inherit;font-size:15px;line-height:1;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 button:focus-visible,a:focus-visible,.w:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -181,7 +181,7 @@ main{max-width:1680px;padding:0 max(3vw,14px) 80px}
 @media(max-width:700px){.hero img.heroimg{max-width:none;margin:0}.pic{max-width:none}}
 #guess{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px 12px;border:2px solid #A6E5BD;border-radius:12px;background:#fff;margin-top:6px}
 @media(min-width:901px){.row aside{max-height:50vh;overflow-y:auto;overscroll-behavior:contain;align-self:start;padding:2px 6px 2px 2px;scrollbar-width:thin}}
-.whole{margin:36px 0 10px;display:grid;gap:12px}.whole details{border:2px solid #A6E5BD;border-radius:14px;background:#fff;padding:0 18px}.whole summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:17px;color:#233D39;list-style-position:inside}.whole summary small{display:inline-block;margin-left:10px;font-weight:400;font-size:13px;opacity:.75}.whole .wb{padding:0 0 16px;font-size:18px;line-height:2}.whole .wb p{margin:0 0 .8em}.whole .wb[lang=ja] p{text-indent:1em}.whole .wb[lang=en]{font-family:Fredoka,system-ui,sans-serif;line-height:1.7}
+.whole{margin:4px 0 22px;display:grid;gap:12px}.whole details{border:2px solid #A6E5BD;border-radius:14px;background:#fff;padding:0 18px}.whole summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:17px;color:#233D39;list-style-position:inside}.whole summary small{display:inline-block;margin-left:10px;font-weight:400;font-size:13px;opacity:.75}.whole .wb{padding:0 0 16px;font-size:18px;line-height:2}.whole .wb p{margin:0 0 .8em}.whole .wb[lang=ja] p{text-indent:1em}.whole .wb[lang=en]{font-family:Fredoka,system-ui,sans-serif;line-height:1.7}
 </style>
 <style>
 body.tate .text.orig,body.tate .text.easy{writing-mode:vertical-rl;height:min(78vh,700px);overflow-x:auto;overflow-y:hidden;padding:6px 2px 12px;scrollbar-width:thin}
@@ -213,7 +213,7 @@ body.tate .text .enote{writing-mode:horizontal-tb;width:16em;font-size:14px}
 </div></div>
 <div class="bar"><div class="in">
 <nav class="tabs"><a href="#intro">読む前に<span>Before reading</span></a><a href="#part1">第1回 うさぎとカメの競走<span>Part 1: The rabbit and the turtle&#x27;s race</span></a><a href="#part2">第2回 どちらが勝つ？<span>Part 2: Who will win?</span></a><a href="#words">記録と単語帳<span>My record &amp; words</span></a></nav>
-<div class="ctl"><button id="furi" aria-pressed="true">ふりがな<small>Furigana</small></button><button id="fs" aria-label="文字の大きさ Text size"><span>文字 大</span><small>Text size</small></button><label>音声の速さ<small>Audio speed</small><select id="spd"><option value="0.6">とてもゆっくり · very slow</option><option value="0.8">ゆっくり · slow</option><option value="1" selected>ふつう · normal</option><option value="1.2">はやい · fast</option></select></label><div class="setw"><button id="setb" aria-expanded="false" aria-controls="setp">⚙ 設定<small>Settings</small></button><div id="setp" hidden><button id="ez" aria-pressed="false">やさしい版<small>Easy version</small></button><button id="tate" aria-pressed="false">縦書き<small>Vertical</small></button><button id="guideb">使い方<small>How to use</small></button></div></div></div>
+<div class="ctl"><button id="furi" aria-pressed="true">ふりがな<small>Furigana</small></button><button id="ez" aria-pressed="false">やさしい版<small>Easy version</small></button><button id="tate" aria-pressed="false">縦書き<small>Vertical</small></button><button id="fs" aria-label="文字の大きさ Text size"><span>文字 大</span><small>Text size</small></button><label>音声の速さ<small>Audio speed</small><select id="spd"><option value="0.6">とてもゆっくり · very slow</option><option value="0.8">ゆっくり · slow</option><option value="1" selected>ふつう · normal</option><option value="1.2">はやい · fast</option></select></label><button id="guideb">？ 使い方<small>How to use</small></button></div>
 </div><div class="prog" aria-hidden="true"><i></i></div></div>
 <main><section id="intro" class="part"><header class="ph"><p class="no">読む前に <i>Before reading</i></p><h2>どんな話？<span class="eng">What is this story about?</span></h2></header>
 <h3 class="sh">登場人物 <small>Characters</small></h3><div class="chars"><div class="ch1"><img src="img/usagi.jpg" alt="うさぎ" loading="lazy"><h3><span class="w" data-g="1" tabindex="0">うさぎ</span><span class="eng">Rabbit</span></h3><p><ruby>足<rt>あし</rt></ruby>がとても<span class="w" data-g="3" tabindex="0"><ruby>速<rt>はや</rt></ruby>い</span>。<span class="w" data-g="2" tabindex="0">カメ</span>のことを<ruby>笑<rt>わら</rt></ruby>います。<span class="eng">His legs are very fast. He laughs at the turtle.</span></p></div><div class="ch1"><img src="img/kame.jpg" alt="カメ" loading="lazy"><h3><span class="w" data-g="2" tabindex="0">カメ</span><span class="eng">Turtle</span></h3><p><ruby>足<rt>あし</rt></ruby>はとても<span class="w" data-g="5" tabindex="0"><ruby>遅<rt>おそ</rt></ruby>い</span>。でも、まじめで、あきらめません。<span class="eng">His legs are very slow. But he is serious and never gives up.</span></p></div><div class="ch1"><img src="img/kitsune.jpg" alt="キツネ" loading="lazy"><h3><span class="w" data-g="14" tabindex="0">キツネ</span><span class="eng">Fox</span></h3><p><span class="w" data-g="0" tabindex="0"><ruby>森<rt>もり</rt></ruby></span>の<span class="w" data-g="6" tabindex="0"><ruby>動物<rt>どうぶつ</rt></ruby></span>。<span class="w" data-g="11" tabindex="0"><ruby>競走<rt>きょうそう</rt></ruby></span>のスタートのあいずをします。<span class="eng">A forest animal. He gives the signal to start the race.</span></p></div></div>
@@ -314,7 +314,7 @@ $('#say').onclick=()=>{
 document.querySelectorAll('.part').forEach(sec=>{if(!sec.querySelector('.c[data-c]')||sec.querySelector('details.only'))return;
   const box=document.createElement('div');box.className='whole';
   box.innerHTML='<details class="wj"><summary>日本語だけで読む<small>Japanese text only</small></summary><div class="wb" lang="ja"></div></details><details class="we"><summary>英語訳だけで読む<small>English translation only</small></summary><div class="wb" lang="en"></div></details>';
-  sec.appendChild(box);
+  const ph=sec.querySelector('header.ph');if(ph)ph.after(box);else sec.prepend(box);
   const fill=(d,en)=>{const out=d.querySelector('.wb');const ver=sec.querySelector(document.body.classList.contains('ez')?'.text.easy':'.text.orig')||sec;
     const blocks=[...ver.querySelectorAll('p.nar,p.talk,.plate,.restsign')].filter(b=>b.querySelector('.c'));
     const tn=en&&document.getElementById('ennote');
@@ -324,10 +324,6 @@ document.querySelectorAll('.part').forEach(sec=>{if(!sec.querySelector('.c[data-
   new MutationObserver(()=>{box.querySelectorAll('details[open]').forEach(d=>fill(d,d.classList.contains('we')))}).observe(document.body,{attributes:true,attributeFilter:['class']});
 });
 /* 設定メニュー・続きから・使い方・進み具合 */
-{const sb=$('#setb'),sp=$('#setp');const close=()=>{sp.hidden=true;sb.setAttribute('aria-expanded','false')};
- sb.addEventListener('click',e=>{e.stopPropagation();sp.hidden=!sp.hidden;sb.setAttribute('aria-expanded',String(!sp.hidden))});
- document.addEventListener('click',e=>{if(!sp.hidden&&!e.target.closest('.setw'))close()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});}
 {const PK='pos:'+location.pathname;const bar=document.querySelector('.prog i');
  const cur=()=>document.querySelector('.part.on');
  let tm=0;const save=()=>{const s=cur();if(!s||!/^part/.test(s.id))return;const rows=[...s.querySelectorAll('.row')].filter(r=>r.offsetParent);const top=document.querySelector('.bar').offsetHeight+8;
@@ -339,10 +335,10 @@ document.querySelectorAll('.part').forEach(sec=>{if(!sec.querySelector('.c[data-
  if(P&&P.id&&document.getElementById(P.id)&&(P.k>0||P.id!=='part1')){const n=P.id.replace('part','');box.querySelector('span').innerHTML='第'+n+'回の続きから読みますか？<small>Continue Part '+n+' where you stopped?</small>';box.hidden=false}
  $('#contx').onclick=()=>{box.hidden=true};
  $('#contgo').onclick=()=>{box.hidden=true;if(P.ez&&!document.body.classList.contains('ez'))$('#ez').click();location.hash='#'+P.id;setTimeout(()=>{const rows=[...document.getElementById(P.id).querySelectorAll('.row')].filter(r=>r.offsetParent);const r=rows[P.k];if(r)r.scrollIntoView({block:'start'});scrollBy(0,-(document.querySelector('.bar').offsetHeight+8))},80)};}
-{const G=[['📖','文をタップすると、英語訳が出ます。','Tap a sentence to see its English translation.'],['💬','点線のことばをタップすると、意味が出ます。☆で単語帳に入れられます。','Tap a dotted word to see its meaning. Press ☆ to save it to your word list.'],['🔊','「▶ 読み上げ」で音声が聞けます。速さは上で変えられます。やさしい版や縦書きは「⚙ 設定」にあります。','Press "▶ Listen" to hear the audio. You can change the speed at the top. The easy version and vertical writing are in "⚙ Settings".']];
+{const G=[['📖','文をタップすると、英語訳が出ます。','Tap a sentence to see its English translation.'],['💬','点線のことばをタップすると、意味が出ます。☆で単語帳に入れられます。','Tap a dotted word to see its meaning. Press ☆ to save it to your word list.'],['🔊','「▶ 読み上げ」で音声が聞けます。速さは上で変えられます。上のボタンで、やさしい版や縦書きにもできます。','Press "▶ Listen" to hear the audio. You can change the speed at the top. You can switch to the easy version or vertical writing with the buttons at the top.']];
  const g=$('#guide'),cards=g.querySelector('.gcards'),dots=g.querySelector('.gdots');let k=0;
  const draw=()=>{const c=G[k];cards.innerHTML='<div class="gi">'+c[0]+'</div><p class="gj">'+c[1]+'</p><p class="ge">'+c[2]+'</p>';dots.textContent=G.map((_,i)=>i===k?'●':'○').join(' ');$('#gnext').innerHTML=k<G.length-1?'つぎへ<small>Next</small>':'はじめる<small>Start</small>'};
- const open=()=>{k=0;draw();g.hidden=false;$('#setp').hidden=true};const shut=()=>{g.hidden=true;store('guided','1')};
+ const open=()=>{k=0;draw();g.hidden=false};const shut=()=>{g.hidden=true;store('guided','1')};
  $('#gnext').onclick=()=>{if(k<G.length-1){k++;draw()}else shut()};$('#gskip').onclick=shut;g.addEventListener('click',e=>{if(e.target===g)shut()});
  $('#guideb').onclick=open;if(!store('guided'))open();}
 /* 通しで聞く */
